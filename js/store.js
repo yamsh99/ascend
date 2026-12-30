@@ -7,7 +7,7 @@ export function load(today) {
   const text = localStorage.getItem(KEY);
   if (text === null) return { state: newState(today) };
   try {
-    return { state: parseBackup(text) };
+    return { state: parseBackup(text, today) };
   } catch {
     // Never throw data away: keep the unreadable copy before starting fresh.
     localStorage.setItem(`${KEY}.unreadable`, text);
